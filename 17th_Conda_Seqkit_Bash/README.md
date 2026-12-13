@@ -4,7 +4,7 @@ Covers Conda environment management with `bioconda` and `conda-forge` (`fastp`),
 
 #### Files in This Folder
 - **Main workbook** — Core lesson notes, scripting standards, and link to the practice module.
-- [`module_1_part_3_Exercises.md`](module_1_part_3_Exercises.md) — Command-line exercise instructions (Parts C–E) and individual solution command blocks.
+- [`skill-workshop-dec-2026/17th_Conda_Seqkit_Bash/module-1-part-c.md`](skill-workshop-dec-2026/17th_Conda_Seqkit_Bash/module-1-part-c.md) 
 - **Workshop sample files** — `workshop_reads.fastq`, `workshop_seqs.fasta`, `simulated_reads1.fq`, and `faulty_script`.
 
 #### Quick Start
