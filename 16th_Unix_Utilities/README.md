@@ -1034,6 +1034,119 @@ grep "@" reads.fastq | wc -l
 Explanation:
 - FASTQ read headers begin with `@`
 - Counting them gives the **number of reads**.
-
+#### wc Options
+ 
+```bash
+wc sequence2.fasta
+```
+```
+output
+ 
+  8   8 146 sequence2.fasta
+```
+ 
+Explanation:
+- Default output shows **lines, words, bytes**, then the file name
+- `-l` → count **lines**
+- `-w` → count **words**
+- `-c` → count **bytes (characters)**
+- `-L` → length of the **longest line**
+ 
+#### Count Lines, Words, and Characters Separately
+ 
+```bash
+wc -l sequence2.fasta
+wc -w merge_file1.txt
+wc -c sequence2.fasta
+```
+```
+output
+ 
+8 sequence2.fasta
+5 merge_file1.txt
+146 sequence2.fasta
+```
+ 
+Explanation:
+- `-l` → 8 lines
+- `-w` → 5 words (5 gene names, one per line)
+- `-c` → 146 bytes. **Newline characters are counted too.**
+ 
+#### Find the Longest Line
+ 
+```bash
+wc -L sequence2.fasta
+```
+```
+output
+ 
+28
+```
+ 
+Explanation:
+- `-L` prints the length of the longest line
+- In a FASTA file, this tells you the **sequence line width**.
+ 
+#### Count Lines in Multiple Files
+ 
+```bash
+wc -l merge_file1.txt merge_file2.txt
+```
+```
+output
+ 
+ 5 merge_file1.txt
+ 5 merge_file2.txt
+10 total
+```
+ 
+Explanation:
+- With more than one file, `wc` adds a **total** line at the end
+- Use a wildcard to count all FASTQ files in a folder: `wc -l *.fastq`
+ 
+#### Print Only the Number (No File Name)
+ 
+```bash
+wc -l < sequence2.fasta
+```
+```
+output
+ 
+8
+```
+ 
+Explanation:
+- `<` passes the file through standard input, so `wc` does not see the file name
+- Useful when the number is used in a script or another command.
+ 
+#### Count Error Lines in a Log File
+ 
+```bash
+grep "ERROR" log_file.txt | wc -l
+```
+```
+output
+ 
+3
+```
+ 
+Explanation:
+- `grep` selects lines containing `ERROR`
+- `wc -l` counts them.
+ 
+#### Count Genes in a GTF File
+ 
+```bash
+awk '$3=="gene"' annotations.gtf | wc -l
+```
+```
+output
+ 
+3
+```
+ 
+Explanation:
+- `$3=="gene"` keeps only gene features
+- `wc -l` counts the genes.
 
 
