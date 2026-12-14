@@ -313,7 +313,7 @@ Explanation:
 #### Display read.fastq File
 
 ```bash
-cat read.fastq
+cat reads.fastq
 ```
 ```
 output
@@ -1000,7 +1000,7 @@ Explanation:
 #### Print FASTA Headers
 
 ```bash
-grep ">" sequence.fasta
+grep ">" sequence2.fasta
 ```
 
 Explanation:
@@ -1010,7 +1010,7 @@ Explanation:
 #### Count FASTA Sequences
 
 ```bash
-grep ">" sequence.fasta | wc -l
+grep ">" sequence2.fasta | wc -l
 ```
 
 Explanation:
