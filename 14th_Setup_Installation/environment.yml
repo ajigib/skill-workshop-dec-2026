@@ -1,0 +1,25 @@
+# Skill India 2026 workshop tools: one env for all days except ABRicate (see environment-abricate.yml).
+# Minimum versions stop the solver silently installing ancient tools (it picked samtools 0.1.19 on Mac
+# without them). Solves on linux-64, linux-aarch64 and osx-64 (Apple Silicon uses osx-64 via Rosetta).
+# ponytail: tool list guessed from the day titles; instructors should confirm before 14 Dec.
+name: workshop
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - seqkit>=2.10              # Day 4         command: seqkit
+  - fastqc>=0.12              # Day 5         fastqc (brings its own Java)
+  - fastp>=1.0                #               fastp
+  - multiqc>=1.30             #               multiqc
+  - spades>=4.0               # Day 6         spades.py
+  - quast>=5.3                #               quast.py
+  - setuptools                #               quast still imports distutils (gone in Python 3.12+)
+  - bwa>=0.7.18               # Day 7         bwa
+  - samtools>=1.21            #               samtools
+  - bcftools>=1.21            #               bcftools
+  - freebayes>=1.3.8          #               freebayes
+  - ncbi-amrfinderplus>=4.0   # Day 8         amrfinder (database: amrfinder -u)
+  - mafft>=7.5                # Day 9         mafft
+  - iqtree>=3.0               #               iqtree (IQ-TREE 3; NOT iqtree2)
+  - kraken2>=2.1.3            # Day 10        kraken2 (database NOT included)
+  - krona>=2.8                #               ktImportText, ktImportTaxonomy

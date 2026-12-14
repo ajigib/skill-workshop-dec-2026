@@ -1,0 +1,9 @@
+# ABRicate (Day 8) lives in its own env: through BioPerl it requires samtools 0.1.19 (from 2013),
+# which would otherwise downgrade samtools for every other tool. Use:  conda activate abricate
+# Do not use samtools from this env.
+name: abricate
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - abricate>=1.0
