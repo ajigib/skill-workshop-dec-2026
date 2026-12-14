@@ -2,11 +2,7 @@
 
 Wednesday, 16 December 2026
 
-# 2nd_IGIB-ICMR_Workshop
-1. Introduction to Core Unix Utilities
-2. Introduction to Shell & BASH Scripting
-3. Package Manager (Conda)
-4. Bioinformatics Tools (seqkit, seqtk) 
+Learning some Bioinformatics Tools (grep,awk,sed,cut,paste,sort,uniq,comm,wc) 
 ---
 ### Sample file
 ```bash
