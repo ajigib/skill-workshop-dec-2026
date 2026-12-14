@@ -2,7 +2,7 @@
 
 Wednesday, 16 December 2026
 
-Learning some Bioinformatics Tools (grep,awk,sed,cut,paste,sort,uniq,comm,wc) 
+Learning some basic command lines (grep,awk,sed,cut,paste,sort,uniq,comm,wc) 
 ---
 ### Sample file
 ```bash
