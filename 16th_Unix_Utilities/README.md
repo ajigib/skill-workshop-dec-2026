@@ -1000,7 +1000,7 @@ Explanation:
 #### Print FASTA Headers
 
 ```bash
-grep ">" sequence2.fasta
+grep ">" sequence.fasta
 ```
 
 Explanation:
@@ -1010,7 +1010,7 @@ Explanation:
 #### Count FASTA Sequences
 
 ```bash
-grep ">" sequence2.fasta | wc -l
+grep ">" sequence.fasta | wc -l
 ```
 
 Explanation:
