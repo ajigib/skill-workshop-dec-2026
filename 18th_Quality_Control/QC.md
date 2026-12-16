@@ -2,8 +2,6 @@
 
 Friday, 18 December 2026
 
-# 🖥️ Session 2A: Quality Control of Raw Sequencing Data
-
 **🎯 Goal:** Assess the quality of raw sequencing data and clean it before assembly  
 **🛠️ Tools:** FastQC · Fastp · MultiQC
 
@@ -276,9 +274,5 @@ fastp/
 | MultiQC report is empty | Wrong input directory | Check paths with `ls results/` |
 
 ---
-
-## ➡️ Next Step
-
-Proceed to **[Session 2B-i: Genome Assembly](../session-2B-i/README.md)**
 
 You'll be using your clean reads (`clean_R1.fastq.gz` and `clean_R2.fastq.gz`) to assemble a genome!
