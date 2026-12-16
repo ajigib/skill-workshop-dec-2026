@@ -219,6 +219,9 @@ fastp \
 
 ```
 
+<img width="864" height="1152" alt="image" src="https://github.com/user-attachments/assets/0adc8ae6-0da3-41a3-bd48-b8dab4f3259a" />
+
+
 ### What does Fastp output?
 
 ```
