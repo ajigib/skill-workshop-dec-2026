@@ -11,7 +11,7 @@ Friday, 18 December 2026
 
 When a DNA sequencer produces reads, it isn't perfect. Think of it like OCR scanning a blurry photograph — some letters will be misread. 
 
-1. Quality Drops Toward the End of a Read
+##1. Quality Drops Toward the End of a Read
 Cause: As sequencing runs longer, some DNA strands in a cluster fall behind (phasing) or jump ahead (pre-phasing), while fluorescent dyes fade and the copying enzyme (polymerase) gets tired.
 
 2. Adapter Sequences in Reads
