@@ -14,20 +14,32 @@ When a DNA sequencer produces reads, it isn't perfect. Think of it like OCR scan
 ## 1. Quality Drops Toward the End of a Read
 Cause: As sequencing runs longer, some DNA strands in a cluster fall behind (phasing) or jump ahead (pre-phasing), while fluorescent dyes fade and the copying enzyme (polymerase) gets tired.
 
+<img width="411" height="347" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (1)" src="https://github.com/user-attachments/assets/6365bb2d-c7b7-48dc-aae9-6fcc11fa88aa" />
+
 ## 2. Adapter Sequences in Reads
 Cause: DNA pieces were shorter than the read length (so the sequencer reads right past the DNA into the adapter) or adapters stuck to each other with no DNA insert in between (adapter dimers).
+
+<img width="411" height="347" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (2)" src="https://github.com/user-attachments/assets/d5c82ec5-4939-4f7e-8dc5-ffe6611dab26" />
 
 ## 3. Too Many Identical Reads (Duplicates)
 Cause: PCR copying made extra copies of certain DNA pieces before sequencing, or overlapping spots on the flow cell were read as duplicates.
 
+<img width="411" height="335" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (3)" src="https://github.com/user-attachments/assets/da02a229-c75c-4696-9a6c-0c57963d2a65" />
+
 ## 4. Lots of G’s or N’s Near the End
 Cause: In 2-color sequencing, "G" has no color signal; when light signals fade or fail, missing signals often get called as G or N (unknown base).
+
+<img width="411" height="335" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (4)" src="https://github.com/user-attachments/assets/66e5d35e-d6e5-4eec-abd6-206f2194e759" />
 
 ## 5. Uneven A, T, C, G at the Very Start
 Cause: Enzymes used to cut or prime the DNA during library prep prefer certain starting bases.
 
+<img width="411" height="318" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (5)" src="https://github.com/user-attachments/assets/b52678ac-69df-42a8-a0bd-10a9340a2b9e" />
+
 ## 6. Wrong Length of Repeated Bases (Like AAAAA)
 Cause: In pH-based or single-molecule sequencing, long stretches of the same base produce a strong signal that is harder to measure accurately, leading to extra or missing bases (indels).
+
+<img width="411" height="318" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (6)" src="https://github.com/user-attachments/assets/95d086be-62f2-40df-b256-97030c3da533" />
 
 In sequencing, these errors show up as:
 
