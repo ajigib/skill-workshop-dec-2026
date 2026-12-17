@@ -51,6 +51,10 @@ IIIIIIIIIIIIIIIIIIIII         ← Quality scores (ASCII-encoded Phred scores)
 | `sample_R2.fastq` | FASTQ | Reverse reads (Read 2) — for paired-end data |
 
 > 📥 **Get sample data:**
+> Install the SRA-TOOLKIT (WGS of Mycobacterium tuberculosis: Sputum isolate)
+>  ```bash
+> conda inatall -c conda-forge -c bioconda sra-tools
+>   ```
 > # Download from SRA (requires sra-tools)
 > ```bash
 > fasterq-dump --split-files --progress SRR37582412	
