@@ -278,7 +278,9 @@ fastp/
 
 ## Test DATA 
 ```
+wget https://github.com/igibworks/skill-workshop-dec-2026/raw/refs/heads/main/18th_Quality_Control/easy_R1.fastq
 
+wget https://github.com/igibworks/skill-workshop-dec-2026/raw/refs/heads/main/18th_Quality_Control/easy_R2.fastq
 ```
 
 ## 🚨 Common Errors & Fixes
