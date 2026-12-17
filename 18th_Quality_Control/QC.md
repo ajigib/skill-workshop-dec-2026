@@ -57,6 +57,7 @@ IIIIIIIIIIIIIIIIIIIII         ← Quality scores (ASCII-encoded Phred scores)
 >   ```
 > # Download from SRA (requires sra-tools)
 > ```bash
+> prefetch SRR37582412
 > fasterq-dump --split-files --progress SRR37582412	
 > ```
 
