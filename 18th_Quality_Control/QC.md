@@ -53,7 +53,7 @@ IIIIIIIIIIIIIIIIIIIII         ← Quality scores (ASCII-encoded Phred scores)
 > 📥 **Get sample data:**
 > Install the SRA-TOOLKIT (WGS of Mycobacterium tuberculosis: Sputum isolate)
 >  ```bash
-> conda install -c conda-forge -c bioconda sra-tools
+> conda install -c conda-forge -c bioconda sra-tools -y
 >   ```
 > # Download from SRA (requires sra-tools)
 > ```bash
