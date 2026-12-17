@@ -32,7 +32,7 @@ Cause: Enzymes used to cut or prime the DNA during library prep prefer certain s
 <img width="411" height="318" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (5)" src="https://github.com/user-attachments/assets/b52678ac-69df-42a8-a0bd-10a9340a2b9e" />
 
 ## 5. Wrong Length of Repeated Bases (Like AAAAA)
-Cause: In pH-based or single-molecule sequencing, long stretches of the same base produce a strong signal that is harder to measure accurately, leading to extra or missing bases (indels).
+Cause: Long stretches of the same base produce a strong signal that is harder to measure accurately, leading to extra or missing bases (indels).
 
 <img width="411" height="318" alt="5d2f0999-30d5-4064-80e8-b76ff9c8639f (6)" src="https://github.com/user-attachments/assets/95d086be-62f2-40df-b256-97030c3da533" />
 
