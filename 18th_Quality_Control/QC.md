@@ -9,7 +9,27 @@ Friday, 18 December 2026
 
 ## 🧠 Concept: Why Do We Need Quality Control?
 
-When a DNA sequencer produces reads, it isn't perfect. Think of it like OCR scanning a blurry photograph — some letters will be misread. In sequencing, these errors show up as:
+When a DNA sequencer produces reads, it isn't perfect. Think of it like OCR scanning a blurry photograph — some letters will be misread. 
+
+1. Quality Drops Toward the End of a Read
+Cause: As sequencing runs longer, some DNA strands in a cluster fall behind (phasing) or jump ahead (pre-phasing), while fluorescent dyes fade and the copying enzyme (polymerase) gets tired.
+
+2. Adapter Sequences in Reads
+Cause: DNA pieces were shorter than the read length (so the sequencer reads right past the DNA into the adapter) or adapters stuck to each other with no DNA insert in between (adapter dimers).
+
+3. Too Many Identical Reads (Duplicates)
+Cause: PCR copying made extra copies of certain DNA pieces before sequencing, or overlapping spots on the flow cell were read as duplicates.
+
+4. Lots of G’s or N’s Near the End
+Cause: In 2-color sequencing, "G" has no color signal; when light signals fade or fail, missing signals often get called as G or N (unknown base).
+
+5. Uneven A, T, C, G at the Very Start
+Cause: Enzymes used to cut or prime the DNA during library prep prefer certain starting bases.
+
+6. Wrong Length of Repeated Bases (Like AAAAA)
+Cause: In pH-based or single-molecule sequencing, long stretches of the same base produce a strong signal that is harder to measure accurately, leading to extra or missing bases (indels).
+
+In sequencing, these errors show up as:
 
 - **Low-quality base calls** at the ends of reads
 - **Adapter contamination** — synthetic sequences from the library prep that got sequenced accidentally
