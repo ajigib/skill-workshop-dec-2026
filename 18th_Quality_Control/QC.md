@@ -39,7 +39,6 @@ IIIIIIIIIIIIIIIIIIIII         ← Quality scores (ASCII-encoded Phred scores)
 | 40 | 99.99% | 1 in 10,000 |
 
 > ✅ **Rule of thumb:** You want most bases to have Phred score ≥ 20 (Q20), ideally ≥ 30 (Q30).
-
 ---
 
 
@@ -51,6 +50,8 @@ IIIIIIIIIIIIIIIIIIIII         ← Quality scores (ASCII-encoded Phred scores)
 | `sample_R2.fastq` | FASTQ | Reverse reads (Read 2) — for paired-end data |
 
 > 📥 **Get sample data:**
+<img width="947" height="971" alt="Screenshot 2026-12-17 150857" src="https://github.com/user-attachments/assets/bc6945a6-4812-45cf-9dbc-ce6ecad7ac02" />
+
 > Install the SRA-TOOLKIT (WGS of Mycobacterium tuberculosis: Sputum isolate)
 >  ```bash
 > conda install -c conda-forge -c bioconda sra-tools -y
@@ -180,12 +181,14 @@ mkdir -p fastp
 cd fastp
 
 fastp \
-    --in1 ../sample_R1.fastq \
-    --in2 ../sample_R2.fastq \
-    --out1 clean_R1.fastq \
-    --out2 clean_R2.fastq \
-    --html fastp_report.html \
-    --json fastp_report.json \
+    --in1 sample_R1.fastq \
+    --in2 sample_R2.fastq \
+    --out1 fastp/clean_R1.fastq \
+    --out2 fastp/clean_R2.fastq \
+    --html fastp/fastp_report.html \
+    --json fastp/fastp_report.json \
+    --trim_front1 10 \
+    --trim_front2 10 \
     --qualified_quality_phred 20 \
     --length_required 35 \
     --cut_right \
@@ -202,24 +205,24 @@ fastp \
 ```
 
 ```
-
-# Flag explanations:
-# --in1/--in2              : Input paired-end FASTQ files (R1 and R2)
-# --out1/--out2            : Output cleaned FASTQ files
-# --html/--json            : Report output formats (HTML = visual, JSON = parseable)
-# --qualified_quality_phred: Min base quality threshold (Q20 = 1% error rate)
-# --length_required        : Drop reads shorter than 35 bp after trimming
-# --cut_right              : Sliding window trimming from the 3′ end
-# --cut_right_window_size  : Window size of 4 bases for the sliding scan
-# --cut_right_mean_quality : Cut when window mean quality drops below Q20
-# --trim_poly_g            : Remove poly-G tails (NextSeq/NovaSeq 2-colour artefact)
-# --poly_g_min_len         : Only trim poly-G tails of 10+ consecutive Gs
-# --trim_poly_x            : Remove any poly-X tail (poly-A, poly-C, poly-T artefacts)
-# --poly_x_min_len         : Only trim poly-X tails of 10+ consecutive identical bases
-# --n_base_limit           : Discard reads with more than 5 ambiguous N bases
-# --detect_adapter_for_pe  : Auto-detect and trim adapters for paired-end data
-# --correction             : Correct mismatched bases in read overlap regions using consensus
-# --thread                 : Number of CPU threads to use
+# Flag explanation
+# --in1 / --in2              : Input paired-end FASTQ files (Read 1 and Read 2)
+# --out1 / --out2            : Output cleaned FASTQ files (.fastq.gz writes compressed output)
+# --html / --json            : Report output formats (HTML = visual report, JSON = machine-readable stats)
+# --trim_front1 / --trim_front2 : Trim N bases from the 5' start of Read 1 and Read 2 (e.g., 10 bp to remove start bias)
+# --qualified_quality_phred  : Minimum base Phred quality threshold (Q20 = 99% accuracy / 1% error rate)
+# --length_required          : Discard reads shorter than 35 bp after trimming
+# --cut_right                : Enable sliding-window quality trimming starting from the 3' end
+# --cut_right_window_size    : Window size of 4 bases for the 3' sliding scan
+# --cut_right_mean_quality   : Cut when the sliding window's mean quality drops below Q20
+# --trim_poly_g              : Trim poly-G tails (common in 2-color sequencing like NextSeq/NovaSeq)
+# --poly_g_min_len           : Minimum length of poly-G tail (10+ consecutive Gs) to trim
+# --trim_poly_x              : Trim poly-X tails (runs of identical bases like poly-A, poly-C, or poly-T)
+# --poly_x_min_len           : Minimum length of homopolymer tail (10+ consecutive identical bases) to trim
+# --n_base_limit             : Discard reads containing more than 5 ambiguous ('N') bases
+# --detect_adapter_for_pe    : Automatically detect and remove adapter sequences for paired-end reads
+# --correction               : Correct mismatched bases in overlapping read regions using consensus
+# --thread                   : Number of CPU threads to use
 
 
 ```
@@ -231,8 +234,8 @@ fastp \
 
 ```
 fastp/
-├── clean_R1.fastq.gz   ← Your cleaned reads (USE THESE GOING FORWARD)
-├── clean_R2.fastq.gz   ← Your cleaned reads
+├── clean_R1.fastq   ← Your cleaned reads (USE THESE GOING FORWARD)
+├── clean_R2.fastq   ← Your cleaned reads
 ├── fastp_report.html   ← Visual report
 └── fastp_report.json   ← Machine-readable stats (used by MultiQC)
 ```
@@ -272,6 +275,11 @@ fastp/
 
 ---
 
+## Test DATA 
+```
+
+```
+
 ## 🚨 Common Errors & Fixes
 
 | Error | Likely Cause | Fix |
@@ -282,5 +290,3 @@ fastp/
 | MultiQC report is empty | Wrong input directory | Check paths with `ls results/` |
 
 ---
-
-You'll be using your clean reads (`clean_R1.fastq.gz` and `clean_R2.fastq.gz`) to assemble a genome!
