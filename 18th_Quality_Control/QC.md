@@ -256,8 +256,8 @@ fastp/
 
 ```
 ├── fastp/
-│   ├── clean_R1.fastq.gz       ← ✅ Clean reads for assembly
-│   ├── clean_R2.fastq.gz       ← ✅ Clean reads for assembly
+│   ├── clean_R1.fastq       ← ✅ Clean reads for assembly
+│   ├── clean_R2.fastq       ← ✅ Clean reads for assembly
 │   └── fastp_report.html
 └── multiqc/
     └── multiqc_report.html     ← ✅ Combined report
@@ -271,7 +271,7 @@ fastp/
 - [ ] Per Base Sequence Quality shows green/yellow (no red)
 - [ ] >80% reads passed Fastp filtering
 - [ ] Q30 rate >85%
-- [ ] You have `clean_R1.fastq.gz` and `clean_R2.fastq.gz` ready
+- [ ] You have `clean_R1.fastq` and `clean_R2.fastq` ready
 
 ---
 
