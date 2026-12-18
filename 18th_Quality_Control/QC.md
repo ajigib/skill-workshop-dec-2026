@@ -251,6 +251,8 @@ fastp \
 # --correction               : Correct mismatched bases in overlapping read regions using consensus
 # --thread                   : Number of CPU threads to use
 
+```
+
 | Flag | Default / Type | Simple Meaning | Category |
 | :--- | :--- | :--- | :--- |
 | `-i`, `--in1` | `string` | Read 1 input FASTQ file. | Input/Output |
@@ -343,7 +345,7 @@ fastp \
 | `--cut_by_quality_aggressive` | deprecated | Use `--cut_right` instead. | Deprecated |
 | `--discard_unmerged` | deprecated | No longer has effect; see merging options. | Deprecated |
 
-```
+
 
 <img width="864" height="1152" alt="image" src="https://github.com/user-attachments/assets/0adc8ae6-0da3-41a3-bd48-b8dab4f3259a" />
 
