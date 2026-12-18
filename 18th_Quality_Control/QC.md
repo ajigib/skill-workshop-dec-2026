@@ -252,7 +252,7 @@ fastp \
 # --thread                   : Number of CPU threads to use
 
 | Flag | Default / Type | Simple Meaning | Category |
-| --- | --- | --- | --- |
+| :--- | :--- | :--- | :--- |
 | `-i`, `--in1` | `string` | Read 1 input FASTQ file. | Input/Output |
 | `-o`, `--out1` | `string` | Read 1 output FASTQ file. | Input/Output |
 | `-I`, `--in2` | `string` | Read 2 input FASTQ file (paired-end). | Input/Output |
