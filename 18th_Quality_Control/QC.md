@@ -251,6 +251,97 @@ fastp \
 # --correction               : Correct mismatched bases in overlapping read regions using consensus
 # --thread                   : Number of CPU threads to use
 
+| Flag | Default / Type | Simple Meaning | Category |
+| --- | --- | --- | --- |
+| `-i`, `--in1` | `string` | Read 1 input FASTQ file. | Input/Output |
+| `-o`, `--out1` | `string` | Read 1 output FASTQ file. | Input/Output |
+| `-I`, `--in2` | `string` | Read 2 input FASTQ file (paired-end). | Input/Output |
+| `-O`, `--out2` | `string` | Read 2 output FASTQ file (paired-end). | Input/Output |
+| `--unpaired1` | `string` | Save Read 1 here if it passes QC but Read 2 fails (default: discard). | Input/Output |
+| `--unpaired2` | `string` | Save Read 2 here if it passes QC but Read 1 fails (same file as `--unpaired1` by default). | Input/Output |
+| `--overlapped_out` | `string` | Save exact, mismatch-free overlapping regions of paired-end reads. | Input/Output |
+| `--failed_out` | `string` | Save reads/pairs that fail filters here. | Input/Output |
+| `-6`, `--phred64` | flag | Treat input scores as legacy Phred+64 and convert output to Phred+33. | Input/Output |
+| `-z`, `--compression` | `int` (`4`, range `1-9`) | Gzip compression level (`1` = fastest, `9` = smallest). | Input/Output |
+| `--stdin` | flag | Read input from standard input (use `--interleaved_in` if paired-end). | Input/Output |
+| `--stdout` | flag | Stream passing reads to standard output (paired-end becomes interleaved). | Input/Output |
+| `--interleaved_in` | flag | Tell fastp that `--in1` already has R1 and R2 interleaved. | Input/Output |
+| `--reads_to_process` | `int` (`0` = all) | Stop after processing this many reads or pairs. | Input/Output |
+| `--dont_overwrite` | flag | Refuse to overwrite existing output files. | Input/Output |
+| `--fix_mgi_id` | flag | Reformat MGI read IDs so downstream BAM tools accept them. | Input/Output |
+| `-V`, `--verbose` | flag | Print progress logs (e.g., every 1M reads). | Input/Output |
+| `-?`, `--help` | flag | Print the help message and exit. | Input/Output |
+| `-m`, `--merge` | flag | Merge overlapping R1/R2 pairs into one read (`--out1`/`--out2` hold unmerged reads). | PE Merging |
+| `--merged_out` | `string` | Output file for merged reads (or use `--stdout`). | PE Merging |
+| `--include_unmerged` | flag | Also write unmerged/unpaired reads into the merged output. | PE Merging |
+| `-A`, `--disable_adapter_trimming` | flag | Turn off adapter trimming (on by default). | Adapters |
+| `-a`, `--adapter_sequence` | `string` (`auto`) | Adapter for R1 (or SE); used for PE if R1/R2 don't overlap. | Adapters |
+| `--adapter_sequence_r2` | `string` (`auto`) | Adapter for R2 in PE mode if R1/R2 don't overlap (defaults to R1 adapter). | Adapters |
+| `--adapter_fasta` | `string` | FASTA of adapter sequences to trim from R1 and (if PE) R2. | Adapters |
+| `-2`, `--detect_adapter_for_pe` | flag | Run extra PE adapter detection for slightly cleaner reads (slower). | Adapters |
+| `--allow_gap_overlap_trimming` | flag | Allow up to 1 gap during overlap-based adapter trimming. | Adapters |
+| `--dimer_max_len` | `int` (`2`) | Treat post-trim reads at or below this length as adapter dimers (needs adapter evidence). | Adapters |
+| `-f`, `--trim_front1` | `int` (`0`) | Cut N bases off the 5' start of R1. | Fixed & Tail Trimming |
+| `-t`, `--trim_tail1` | `int` (`0`) | Cut N bases off the 3' end of R1. | Fixed & Tail Trimming |
+| `-b`, `--max_len1` | `int` (`0` = off) | Hard-cap R1 length by trimming its 3' end. | Fixed & Tail Trimming |
+| `-F`, `--trim_front2` | `int` (`0`) | Cut N bases off the 5' start of R2 (defaults to `--trim_front1`). | Fixed & Tail Trimming |
+| `-T`, `--trim_tail2` | `int` (`0`) | Cut N bases off the 3' end of R2 (defaults to `--trim_tail1`). | Fixed & Tail Trimming |
+| `-B`, `--max_len2` | `int` (`0` = off) | Hard-cap R2 length (defaults to `--max_len1`). | Fixed & Tail Trimming |
+| `-g`, `--trim_poly_g` | flag | Force polyG tail trimming (auto-enabled on NextSeq/NovaSeq). | Fixed & Tail Trimming |
+| `--poly_g_min_len` | `int` (`10`) | Minimum polyG tail length to trim. | Fixed & Tail Trimming |
+| `-G`, `--disable_trim_poly_g` | flag | Turn off automatic polyG trimming. | Fixed & Tail Trimming |
+| `-x`, `--trim_poly_x` | flag | Trim homopolymer polyX tails (e.g., polyA) at 3' ends. | Fixed & Tail Trimming |
+| `--poly_x_min_len` | `int` (`10`) | Minimum polyX tail length to trim. | Fixed & Tail Trimming |
+| `-5`, `--cut_front` | flag | Trim low-quality bases from 5' to 3' until a window meets threshold. | Sliding-Window Cutting |
+| `-3`, `--cut_tail` | flag | Trim low-quality bases from 3' to 5' until a window meets threshold. | Sliding-Window Cutting |
+| `-r`, `--cut_right` | flag | Scan 5' to 3'; once a window drops below threshold, cut it and everything after. | Sliding-Window Cutting |
+| `-W`, `--cut_window_size` | `int` (`4`, `1-1000`) | Default sliding-window size for `--cut_front` / `--cut_tail` / `--cut_right`. | Sliding-Window Cutting |
+| `-M`, `--cut_mean_quality` | `int` (`20`, `1-36`) | Default mean Phred threshold for sliding-window cuts. | Sliding-Window Cutting |
+| `--cut_front_window_size` | `int` (`4`) | Window size override for `--cut_front`. | Sliding-Window Cutting |
+| `--cut_front_mean_quality` | `int` (`20`) | Mean quality override for `--cut_front`. | Sliding-Window Cutting |
+| `--cut_tail_window_size` | `int` (`4`) | Window size override for `--cut_tail`. | Sliding-Window Cutting |
+| `--cut_tail_mean_quality` | `int` (`20`) | Mean quality override for `--cut_tail`. | Sliding-Window Cutting |
+| `--cut_right_window_size` | `int` (`4`) | Window size override for `--cut_right`. | Sliding-Window Cutting |
+| `--cut_right_mean_quality` | `int` (`20`) | Mean quality override for `--cut_right`. | Sliding-Window Cutting |
+| `-Q`, `--disable_quality_filtering` | flag | Turn off read-level quality filtering (on by default). | Filtering & Barcodes |
+| `-q`, `--qualified_quality_phred` | `int` (`15`) | Minimum Phred score for a base to count as "qualified". | Filtering & Barcodes |
+| `-u`, `--unqualified_percent_limit` | `int` (`40`, `0-100`) | Max % of unqualified bases allowed in a read. | Filtering & Barcodes |
+| `-n`, `--n_base_limit` | `int` (`5`) | Discard read/pair if `N` count is greater than this value. | Filtering & Barcodes |
+| `-e`, `--average_qual` | `int` (`0` = off) | Discard read/pair if mean quality is below this value. | Filtering & Barcodes |
+| `-L`, `--disable_length_filtering` | flag | Turn off length filtering (on by default). | Filtering & Barcodes |
+| `-l`, `--length_required` | `int` (`15`) | Discard reads shorter than this length. | Filtering & Barcodes |
+| `--length_limit` | `int` (`0` = off) | Discard reads longer than this length. | Filtering & Barcodes |
+| `-y`, `--low_complexity_filter` | flag | Discard low-complexity reads (% of bases differing from the next base). | Filtering & Barcodes |
+| `-Y`, `--complexity_threshold` | `int` (`30`, `0-100`) | Minimum complexity % required to keep a read. | Filtering & Barcodes |
+| `--filter_by_index1` | `string` | File of index1 barcodes (one per line) to filter out. | Filtering & Barcodes |
+| `--filter_by_index2` | `string` | File of index2 barcodes (one per line) to filter out. | Filtering & Barcodes |
+| `--filter_by_index_threshold` | `int` (`0`) | Allowed mismatches when matching index barcodes. | Filtering & Barcodes |
+| `-c`, `--correction` | flag | Correct mismatched bases in overlapping PE regions (off by default). | Correction, Dedup & UMI |
+| `--overlap_len_require` | `int` (`30`) | Minimum PE overlap length for merging, adapter trimming, and correction. | Correction, Dedup & UMI |
+| `--overlap_diff_limit` | `int` (`5`) | Max mismatched bases allowed in a PE overlap. | Correction, Dedup & UMI |
+| `--overlap_diff_percent_limit` | `int` (`20`) | Max mismatched % allowed in a PE overlap. | Correction, Dedup & UMI |
+| `-D`, `--dedup` | flag | Drop exact duplicate reads or pairs. | Correction, Dedup & UMI |
+| `--dup_calc_accuracy` | `int` (`0`; `1` no-dedup, `3` dedup) | Duplication hash accuracy (`1-6`, higher = more RAM: `1G-32G`). | Correction, Dedup & UMI |
+| `--dont_eval_duplication` | flag | Skip duplication rate estimation to save time and RAM. | Correction, Dedup & UMI |
+| `-U`, `--umi` | flag | Enable UMI preprocessing. | Correction, Dedup & UMI |
+| `--umi_loc` | `string` (none) | UMI location: `index1`, `index2`, `read1`, `read2`, `per_index`, or `per_read`. | Correction, Dedup & UMI |
+| `--umi_len` | `int` (`0`) | UMI length in bases when located in reads. | Correction, Dedup & UMI |
+| `--umi_prefix` | `string` | Prefix joined with `_` before the UMI (e.g., `UMI_AATTCG`). | Correction, Dedup & UMI |
+| `--umi_skip` | `int` (`0`) | Bases to skip immediately after the UMI. | Correction, Dedup & UMI |
+| `--umi_delim` | `string` (`:`) | Separator between read name and UMI. | Correction, Dedup & UMI |
+| `-p`, `--overrepresentation_analysis` | flag | Scan for overrepresented sequences. | Reports & Splitting |
+| `-P`, `--overrepresentation_sampling` | `int` (`20`, `1-10000`) | Sample 1 in N reads for overrepresentation analysis (smaller = slower). | Reports & Splitting |
+| `-j`, `--json` | `string` (`fastp.json`) | Output path for JSON report. | Reports & Splitting |
+| `-h`, `--html` | `string` (`fastp.html`) | Output path for HTML report. | Reports & Splitting |
+| `-R`, `--report_title` | `string` (`fastp report`) | Title shown in the HTML report. | Reports & Splitting |
+| `-w`, `--thread` | `int` (`3`) | Number of worker threads. | Reports & Splitting |
+| `-s`, `--split` | `int` (`0`, `2-999`) | Split output into N numbered files. | Reports & Splitting |
+| `-S`, `--split_by_lines` | `long` (`0`, `>=1000`) | Split output so each file has about N lines. | Reports & Splitting |
+| `-d`, `--split_prefix_digits` | `int` (`4`, `1-10`, `0` off) | Zero-padding width for split file prefixes (e.g., `0001.`). | Reports & Splitting |
+| `--cut_by_quality5` | deprecated | Use `--cut_front` instead. | Deprecated |
+| `--cut_by_quality3` | deprecated | Use `--cut_tail` instead. | Deprecated |
+| `--cut_by_quality_aggressive` | deprecated | Use `--cut_right` instead. | Deprecated |
+| `--discard_unmerged` | deprecated | No longer has effect; see merging options. | Deprecated |
 
 ```
 
