@@ -231,28 +231,6 @@ fastp \
     --thread 2
 ```
 
-```
-# Flag explanation
-# --in1 / --in2              : Input paired-end FASTQ files (Read 1 and Read 2)
-# --out1 / --out2            : Output cleaned FASTQ files (.fastq.gz writes compressed output)
-# --html / --json            : Report output formats (HTML = visual report, JSON = machine-readable stats)
-# --trim_front1 / --trim_front2 : Trim N bases from the 5' start of Read 1 and Read 2 (e.g., 10 bp to remove start bias)
-# --qualified_quality_phred  : Minimum base Phred quality threshold (Q20 = 99% accuracy / 1% error rate)
-# --length_required          : Discard reads shorter than 35 bp after trimming
-# --cut_right                : Enable sliding-window quality trimming starting from the 3' end
-# --cut_right_window_size    : Window size of 4 bases for the 3' sliding scan
-# --cut_right_mean_quality   : Cut when the sliding window's mean quality drops below Q20
-# --trim_poly_g              : Trim poly-G tails (common in 2-color sequencing like NextSeq/NovaSeq)
-# --poly_g_min_len           : Minimum length of poly-G tail (10+ consecutive Gs) to trim
-# --trim_poly_x              : Trim poly-X tails (runs of identical bases like poly-A, poly-C, or poly-T)
-# --poly_x_min_len           : Minimum length of homopolymer tail (10+ consecutive identical bases) to trim
-# --n_base_limit             : Discard reads containing more than 5 ambiguous ('N') bases
-# --detect_adapter_for_pe    : Automatically detect and remove adapter sequences for paired-end reads
-# --correction               : Correct mismatched bases in overlapping read regions using consensus
-# --thread                   : Number of CPU threads to use
-
-```
-
 | Flag | Default / Type | Simple Meaning | Category |
 | :--- | :--- | :--- | :--- |
 | `-i`, `--in1` | `string` | Read 1 input FASTQ file. | Input/Output |
