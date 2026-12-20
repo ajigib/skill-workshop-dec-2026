@@ -440,7 +440,7 @@ After RagTag (ordered scaffolds based on reference):
 Download the MTB reference genome sequence:
 
 ```
-wget 
+wget https://github.com/igibworks/skill-workshop-dec-2026/raw/refs/heads/main/21st_Genome_Assembly/MTB.fna 
 ```
 
 | Module | What it does |
