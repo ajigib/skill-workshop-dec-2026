@@ -512,8 +512,6 @@ quast.py \
     scaffolds.fasta \
     --output-dir quast_comparison \
     --threads 2
-```
-```
 # This runs QUAST on BOTH assemblies simultaneously for comparison!
 ```
 
@@ -528,8 +526,6 @@ quast.py \
 | Metric | Tool | Poor | Acceptable | Good | Excellent |
 |--------|------|------|-----------|------|-----------|
 | N50 | QUAST | <10 kb | 10-100 kb | 100 kb-1 Mb | >1 Mb |
-| Genome fraction | QUAST | <80% | 80-90% | 90-98% | >98% |
-| Misassemblies | QUAST | >100 | 10-100 | 1-10 | 0 |
 | BUSCO complete | BUSCO | <50% | 50-80% | 80-95% | >95% |
 | Contigs placed | RagTag | <50% | 50-80% | 80-95% | >95% |
 
