@@ -464,7 +464,7 @@ mkdir -p ragtag
 
 ragtag.py scaffold \
     MTB.fna \
-    contigs.fasta \
+    scaffolds.fasta \
     -o ragtag \
     -t 2 \
 ```
