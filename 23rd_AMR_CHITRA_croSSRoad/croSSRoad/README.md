@@ -97,7 +97,6 @@ wget -O ON563414.3.fasta  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.
 wget -O MT903340.1.fasta  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=MT903340.1&rettype=fasta&retmode=text"
 ```
 
-I have not tested the last two accessions. If one fails, use another complete MPXV genome from NCBI Virus.
 
 For a ready-made example, the GUI (<https://crossroad.igib.res.in/>) has a **How to Format?** button and an example dataset of 404 genomes, and the manual refers to test data shipped with the tool.
 
