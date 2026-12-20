@@ -466,7 +466,7 @@ ragtag.py scaffold \
     MTB.fna \
     scaffolds.fasta \
     -o ragtag \
-    -t 2 \
+    -t 2 
 ```
     
 ```
