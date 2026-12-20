@@ -67,11 +67,11 @@ Contigs = 5,000         Contigs = 10
 
 | File | Format | Description |
 |------|--------|-------------|
-| `setu_R1.fastq` | FASTQ | Clean forward reads from Session 2A |
-| `setu_R2.fastq` | FASTQ | Clean reverse reads from Session 2A |
+| `clean_R1.fastq` | FASTQ |
+| `clean_R2.fastq` | FASTQ | 
 
 ---
-
+          
 ## 🔧 Tool : Setu (Viral Genome Assembly Pipeline)
 
 ### What is Setu?
@@ -144,9 +144,9 @@ spades.py --version
 ```bash
 
 spades.py \
-    -1 setu/sequence_PR1_trimmed.fq  \
-    -2 setu/sequence_PR2_trimmed.fq  \
-    -o spades_viral \
+    -1 clean_R1.fastq  \
+    -2 clean_R3.fastq  \
+    -o spades_out \
     --threads 2 \
     --memory 8 \
     --cov-cutoff auto
@@ -205,27 +205,13 @@ Before moving on, do a quick sanity check:
 cd setu
 
 # Count number of contigs/scaffolds
-grep -c ">" ragout/setu_scaffolds.fasta
-```
-```
-# Check total assembly size
-grep -v ">" ragout/setu_scaffolds.fasta | tr -d '\n' | wc -c
+grep -c ">" scaffolds.fasta
 ```
 ```
 # View the longest contigs
-grep ">" ragout/setu_scaffolds.fasta | head -20
-```
-```
-# Get back to parent directory
-cd ..
+grep ">" scaffolds.fasta | head -20
 ```
 
-**What to look for (viral genome example):**
-- Viral genomes are typically **5 kb – 200 kb**
-- Good viral assembly: **1–5 contigs** covering most of the genome
-- If you have 1000+ tiny contigs, something went wrong in QC or assembly
-
----
 
 ## 📊 Expected Output After Session 2B-i
 
@@ -239,10 +225,9 @@ results/
 
 ## 🧠 Concept: Why Assess Assembly Quality?
 
-Assembling reads into contigs doesn't mean you're done. Your assembly could have:
+Assembling reads into contigs doesn't mean you're done. Your assembly have:
 
 - ❌ **Fragmentation** — the genome is broken into thousands of tiny pieces
-- ❌ **Misassemblies** — contigs that join regions that shouldn't be joined
 - ❌ **Incompleteness** — large parts of the genome are missing
 - ❌ **Contamination** — sequences from other organisms (bacteria, human, etc.)
 
@@ -255,24 +240,8 @@ Assembly Quality
 
         Contiguity ──── QUAST  (how fragmented is it?)
         Completeness ── BUSCO  (are expected genes present?)
-```
-```
-## Activate conda environment
-conda activate work
  
 ```
-
----
-
-## 📁 Required Input Files
-
-| File | Format | Description | From | Download command |
-|------|--------|-------------|------|------------------|
-| `contigs.fasta` | FASTA | Assembled genome | Download or Provided |```wget https://raw.githubusercontent.com/mukulverma22/ICMR_genome_assembly-/refs/heads/main/day2-genome-assembly/contigs.fasta``` |
-| `MTB.fna` | FASTA | Reference genome (optional but recommended) | Download or provided | ```wget https://raw.githubusercontent.com/mukulverma22/ICMR_genome_assembly-/refs/heads/main/day2-genome-assembly/MTB.fna``` |
-| BUSCO lineage | Auto-downloaded | Gene database for completeness check | BUSCO downloads automatically |
-
-
 
 ---
 
@@ -317,7 +286,7 @@ Cumulative:
 mkdir -p quast
 
 quast.py \
-    contigs.fasta \
+    scaffolds.fasta \
     --output-dir quast \
     --threads 2
 ```
@@ -410,13 +379,13 @@ busco --list-datasets
 #       BUSCO is mainly used for larger genomes
 ```
 
-> ⚠️ **Note for today's viral assembly:** BUSCO is less applicable for viral genomes (too small, too variable). We're running it for training purposes. For viral completeness, QUAST's genome fraction metric is more meaningful.
-
 ### Run BUSCO
 
 ```bash
+mkdir busco_downloads
+
 busco \
-    --in contigs.fasta \
+    --in scaffolds.fasta \
     --out busco_results \
     --mode genome \
     --lineage_dataset bacteria_odb10 \
@@ -448,21 +417,6 @@ busco_results/
     └── busco.log
 ```
 
-### Visualize BUSCO Results
-```
-## Download the required script:
-cd busco_results/
-wget https://raw.githubusercontent.com/mukulverma22/ICMR_genome_assembly-/refs/heads/main/day2-genome-assembly/Busco_plot.py
-
-```
-
-```bash
-
-# Generate a summary plot (requires matplotlib)
- python Busco_plot.py short_summary.specific.bacteria_odb10.busco_results.txt
-
-```
-
 ---
 
 ## 🔧 Tool 3: RagTag
@@ -482,6 +436,12 @@ After RagTag (ordered scaffolds based on reference):
 ```
 
 ### RagTag Modules
+
+Download the MTB reference genome sequence:
+
+```
+wget 
+```
 
 | Module | What it does |
 |--------|--------------|
@@ -549,7 +509,7 @@ After RagTag, compare the scaffolded assembly to your original:
 ```bash
 quast.py \
     ragtag/ragtag.scaffold.fasta \
-    contigs.fasta \
+    scaffolds.fasta \
     --output-dir quast_comparison \
     --threads 2
 ```
@@ -558,24 +518,6 @@ quast.py \
 ```
 
 ---
-
-## 📊 Complete Assessment Workflow Summary
-
-```bash
-# Quick one-liner to run everything in sequence
-# (run from sessions/session-2B-ii/ directory)
-
-# 1. QUAST
-quast.py assembly.fasta -o results/quast -t 2
-
-# 2. BUSCO
-busco --in assembly.fasta --out busco_results \
-      --mode genome --lineage_dataset bacteria_odb10 --cpu 2
-
-# 3. RagTag scaffolding
-ragtag.py scaffold reference.fasta assembly.fasta -o results/ragtag -t 2 -u
-
-```
 
 ---
 
@@ -592,21 +534,6 @@ ragtag.py scaffold reference.fasta assembly.fasta -o results/ragtag -t 2 -u
 | Contigs placed | RagTag | <50% | 50-80% | 80-95% | >95% |
 
 ---
-
-## 📊 Expected Final Output Structure
-
-```
-results/
-├── quast/
-│   ├── report.html             ← ✅ Assembly contiguity report
-│   └── report.txt
-├── busco_results/
-│       └── short_summary*.txt  ← ✅ Completeness summary
-├── ragtag/
-│   └── ragtag.scaffold.fasta   ← ✅ Improved scaffolded assembly
-└── quast_scaffolded/
-    └── report.html             ← ✅ Comparison: before vs after scaffolding
-```
 
 ---
 
