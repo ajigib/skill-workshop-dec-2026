@@ -1,4 +1,4 @@
-# Day 8: Antimicrobial Resistance, CHITRA and croSSRoad
+# Day 8: Antimicrobial Resistance, Metagenomics
 
 Wednesday, 23 December 2026
 
