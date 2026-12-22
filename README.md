@@ -13,6 +13,5 @@ Workshop page: https://igib-events.vercel.app/events/dec-2026
 | 5 | Friday, 18 December | [Quality Control of Raw Sequencing Data](18th_Quality_Control) |
 | 6 | Monday, 21 December | [Genome Assembly and Quality Assessment](21st_Genome_Assembly) |
 | 7 | Tuesday, 22 December | [Variant Calling](22nd_Variant_Calling) |
-| 8 | Wednesday, 23 December | [Antimicrobial Resistance, CHITRA and croSSRoad](23rd_AMR_CHITRA_croSSRoad) |
-| 9 | Thursday, 24 December | [Phylogenetics and Enrichment Analysis](24th_Phylogenetics_Enrichment) |
-| 10 | Monday, 28 December | [Metagenomics and Arboviromics (tentative)](28th_Metagenomics_Arboviromics) |
+| 8 | Wednesday, 23 December | [Antimicrobial Resistance, Metagenomics](23rd_AMR_CHITRA_croSSRoad) |
+| 9 | Thursday, 24 December | [Phylogenetics and Enrichment Analysis](24th_Phylogenetics_Enrichment) 
