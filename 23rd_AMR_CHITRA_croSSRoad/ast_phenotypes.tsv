@@ -1,0 +1,19 @@
+isolate	antibiotic	drug_class	mic_mg_L	mic_sign	phenotype	standard
+cj_res	tetracycline	Tetracycline	64	>	resistant	CLSI
+cj_res	azithromycin	Macrolide	0.06	==	susceptible	NARMS
+cj_res	erythromycin	Macrolide	0.5	==	susceptible	CLSI
+cj_res	telithromycin	Ketolide	1	==	susceptible	NARMS
+cj_res	clindamycin	Lincosamide	0.25	==	susceptible	NARMS
+cj_res	ciprofloxacin	Fluoroquinolone	0.12	==	susceptible	CLSI
+cj_res	nalidixic acid	Quinolone	8	==	susceptible	NARMS
+cj_res	gentamicin	Aminoglycoside	1	==	susceptible	NARMS
+cj_res	florfenicol	Phenicol	1	==	susceptible	NARMS
+cj_sus	tetracycline	Tetracycline	0.25	==	susceptible	CLSI
+cj_sus	azithromycin	Macrolide	0.06	==	susceptible	NARMS
+cj_sus	erythromycin	Macrolide	0.5	==	susceptible	CLSI
+cj_sus	telithromycin	Ketolide	1	==	susceptible	NARMS
+cj_sus	clindamycin	Lincosamide	0.12	==	susceptible	NARMS
+cj_sus	ciprofloxacin	Fluoroquinolone	0.06	==	susceptible	CLSI
+cj_sus	nalidixic acid	Quinolone	4	<=	susceptible	NARMS
+cj_sus	gentamicin	Aminoglycoside	0.25	==	susceptible	NARMS
+cj_sus	florfenicol	Phenicol	1	==	susceptible	NARMS
